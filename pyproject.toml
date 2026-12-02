@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chartaudit"
+dynamic = ["version"]
+description = "Catch misleading charts and misleading statistics: Tufte's lie factor and data-ink ratio for matplotlib, plus Anscombe-style checks on your data."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Anmol Adhikari", email = "anmoladhikari03@gmail.com" }]
+keywords = [
+    "matplotlib", "data-visualization", "tufte", "lie-factor", "data-ink-ratio",
+    "anscombe", "chart-linter", "statistics", "data-literacy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Education",
+    "Typing :: Typed",
+]
+dependencies = ["matplotlib>=3.7", "numpy>=1.23"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build", "twine", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/AnmolAdhikari/chartaudit"
+Issues = "https://github.com/AnmolAdhikari/chartaudit/issues"
+Changelog = "https://github.com/AnmolAdhikari/chartaudit/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/chartaudit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chartaudit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
