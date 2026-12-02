@@ -12,15 +12,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { python: "3.10", deps: "matplotlib==3.7.* numpy<2" }
-          - { python: "3.11", deps: "matplotlib==3.9.* numpy" }
-          - { python: "3.12", deps: "matplotlib numpy" }
-          - { python: "3.13", deps: "matplotlib numpy" }
+          - { python: "3.10", mpl: "matplotlib==3.7.*", np: "numpy<2" }
+          - { python: "3.11", mpl: "matplotlib==3.9.*", np: "numpy" }
+          - { python: "3.12", mpl: "matplotlib", np: "numpy" }
+          - { python: "3.13", mpl: "matplotlib", np: "numpy" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install ${{ matrix.deps }} -e ".[dev]"
+      - run: pip install "${{ matrix.mpl }}" "${{ matrix.np }}" -e ".[dev]"
       - run: ruff check .
       - run: pytest
